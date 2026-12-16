@@ -82,12 +82,19 @@ ubus -v list detour
 | `exit_check` | `name` | Настоящий запрос через выход. |
 | `exit_wake` | `name` | Запустить на время движок выхода, который не нужен ни одной политике, чтобы его проверить. |
 | `exit_speed` | `name`, `direct: false` | Тест скорости через выход (`direct: true` — напрямую). |
-| `exit_diag` | `name` | Диагностика «почему не работает». |
+| `exit_diag` | `name` | Диагностика «почему не работает» и что может помочь. |
+| `exit_try`, `exit_try_state` | `name`, `action`, `to`; `name` | Применить одно из действий диагностики с проверкой до 45 с (не помогло — откат) и узнать, чем закончилось. |
+| `exit_set_fragment` | `name`, `on` | Фрагментация TLS-приветствия выхода. |
 | `exit_export` | `name` | Ссылка или `.conf` и QR-код. |
 | `exit_config_get`, `exit_config_set` | `name`; `name`, `config` | Прочитать или заменить конфигурацию прокси-выхода. |
 | `exit_set_link` | `name`, `link` | Заменить сервер прокси-выхода другим из ссылки. |
-| `exit_set_via` | `name`, `via` | Подключаться к серверу через другой выход (пусто — напрямую). |
-| `exit_pick` | `name`, `key` | Выбрать сервер подписки (пусто — автоматически). |
+| `exit_set_via` | `name`, `via` | Подключаться к серверу через другой выход (пусто — напрямую). Работает и для WireGuard / AmneziaWG. |
+| `exit_pick` | `name`, `key` | Выбрать сервер подписки или участника группы (пусто — автоматически). |
+| `group_create` | `name`, `label`, `members: []`, `strategy`, `interval` | Объединить выходы в [группу](Группы-выходов) (как `detour group-create`). |
+| `group_add` | `group`, `name` | Добавить выход в группу. |
+| `group_ungroup`, `group_drop` | `name` | Снова сделать участника выходом; удалить участника. |
+| `group_dissolve` | `name` | Разгруппировать все и удалить группу. |
+| `group_set` | `name`, `strategy`, `interval`, `interrupt` (`on`/`off`) | Настройки группы. |
 | `sub_select` | `name`, `off: []`, `manual: []`, `rules: {}` | Состояния серверов подписки (ключи серверов «Выкл» и «Вручную») и правила автовыбора (`country`, `proto`, `transport`, `security`, `chain`). Если в автовыборе не останется ни одного сервера — ошибка `no server in the automatic choice`. |
 | `sub_update` | `name` | Обновить подписку (пусто — все). |
 | `sub_check`, `sub_speed` | `name`, `index: 0` | Проверка и тест скорости одного сервера подписки. |

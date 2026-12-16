@@ -8,7 +8,7 @@ Detour состоит из обычных пакетов OpenWrt (`detour` и `l
 
 Что умеет Detour:
 
-- выходы WireGuard, AmneziaWG и прокси VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC (на движках sing-box или Xray); подписки VPN-провайдеров; цепочки серверов; Cloudflare WARP;
+- выходы WireGuard, AmneziaWG, прокси VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC (на движках sing-box или Xray) и TrustTunnel; подписки VPN-провайдеров; цепочки серверов; Cloudflare WARP; диагностика выхода с исправлением в один щелчок;
 - политики трёх видов: через VPN, напрямую, заблокировать; готовые списки сайтов и адресов, которые обновляются сами;
 - DNS самого роутера через туннель или в зашифрованном виде; перехват DNS-запросов устройств;
 - блокировку рекламы, локальный SOCKS5-прокси, уведомления в Telegram и ntfy, учёт трафика, резервные копии настроек.
@@ -45,8 +45,10 @@ Detour состоит из обычных пакетов OpenWrt (`detour` и `l
 - [WireGuard и AmneziaWG](WireGuard-и-AmneziaWG)
 - [Прокси-выходы](Прокси-выходы)
 - [Подписки](Подписки)
+- [Группы выходов](Группы-выходов)
 - [Цепочки серверов](Цепочки-серверов)
 - [Cloudflare WARP](WARP)
+- [TrustTunnel](TrustTunnel)
 - [Проверки выходов и переключение](Проверки-выходов)
 
 ### Маршрутизация
